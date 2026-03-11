@@ -1,0 +1,964 @@
+/* Стили для списка билетов */
+.ticket-item {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.ticket-title {
+    color: #0c3054;
+    margin: 0 0 10px 0;
+    font-size: 18px;
+}
+
+.ticket-info {
+    margin: 5px 0;
+    color: #555;
+}
+
+.delete-ticket-btn {
+    background: #ff4444;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.delete-ticket-btn:hover {
+    background: #cc0000;
+}
+
+/* Кнопка стоимости */
+.price-filter {
+    margin: 20px 0 10px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.price-dropdown {
+    position: relative;
+}
+
+.price-btn {
+    background: white;
+    border: 1px solid #e0e0e0;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    color: #333;
+    font-weight: 500;
+}
+
+.price-btn:hover {
+    background: #f5f5f5;
+    border-color: #007bff;
+}
+
+.price-btn.active-filter {
+    background: #e3f2fd;
+    border-color: #007bff;
+    color: #007bff;
+}
+
+.arrow {
+    font-size: 12px;
+    color: #666;
+    transition: transform 0.2s;
+}
+
+.price-dropdown-content {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 280px;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 16px;
+    z-index: 1100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.price-dropdown-content.show {
+    display: block;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.price-range {
+    margin-bottom: 16px;
+}
+
+.price-inputs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.price-inputs input {
+    width: 90px;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.price-inputs input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+.apply-btn {
+    width: 100%;
+    padding: 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+   
+}
+
+.apply-btn:hover {
+    background: #0056b3;
+}
+
+.preset-prices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.price-item {
+    padding: 6px 14px;
+    background: #f5f5f5;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.price-item:hover {
+    background: #e0e0e0;
+}
+
+.price-item.active {
+    background: #007bff;
+    color: white;
+}
+
+.event-card.hidden {
+    display: none;
+}
+
+.no-results-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    font-size: 16px;
+}
+
+
+.payment-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+}
+
+.payment-modal.show {
+    display: flex;
+}
+
+.payment-modal-content {
+    background: white;
+    width: 90%;
+    max-width: 480px;
+    border-radius: 24px;
+    padding: 0;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    animation: modalSlide 0.3s;
+}
+
+@keyframes modalSlide {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.payment-modal-header {
+    padding: 24px 24px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.payment-modal-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+.close-modal {
+    font-size: 24px;
+    color: #999;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-modal:hover {
+    color: #ff5c5c;
+}
+
+/* ДЕТАЛИ СОБЫТИЯ В МОДАЛКЕ */
+.event-details {
+    padding: 20px 24px;
+    background: #f8fafc;
+    border-bottom: 1px solid #eaeef2;
+}
+
+.event-details h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+    color: #1a1a1a;
+}
+
+.event-details p {
+    margin: 6px 0;
+    color: #5b6871;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.event-details .price {
+    font-weight: 700;
+    color: #1a1a1a;
+    font-size: 20px;
+    margin-top: 12px;
+}
+
+/* СПОСОБЫ ОПЛАТЫ */
+.payment-methods {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.payment-method {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border: 1px solid #eaeef2;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.payment-method:hover {
+    border-color: #ff5c5c;
+    background: #fff5f5;
+}
+
+.payment-method input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 16px;
+    accent-color: #ff5c5c;
+}
+
+.method-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.method-icon {
+    font-size: 28px;
+}
+
+.method-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.method-title {
+    font-weight: 600;
+    color: #1a1a1a;
+    font-size: 15px;
+}
+
+.method-desc {
+    font-size: 13px;
+    color: #758590;
+    margin-top: 2px;
+}
+
+.commission-badge {
+    background: #eaf6e9;
+    color: #27ae60;
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ИТОГО И КНОПКА */
+.payment-total {
+    padding: 16px 24px;
+    border-top: 1px solid #eaeef2;
+    border-bottom: 1px solid #eaeef2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    color: #1a1a1a;
+}
+
+.total-price {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ff5c5c;
+}
+
+.pay-btn {
+    margin: 24px;
+    width: calc(100% - 48px);
+    background: #ff5c5c;
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.pay-btn:hover {
+    background: #f0404c;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(240, 64, 76, 0.2);
+}
+
+.pay-btn:disabled {
+    background: #d3d9de;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+
+
+
+
+
+/* ========== МОДАЛЬНЫЕ ОКНА ========== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 24px;
+    padding: 24px;
+    position: relative;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    font-size: 24px;
+    color: #999;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #ff5c5c;
+}
+
+/* ========== ШАГ 1: ВЫБОР СЕКТОРА ========== */
+.price-modal h2, .seat-modal h2, .order-modal h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #1a1a1a;
+}
+
+.event-info-compact {
+    background: #f8fafc;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 20px;
+    border: 1px solid #eaeef2;
+}
+
+.event-info-compact h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    color: #1a1a1a;
+}
+
+.event-info-compact p {
+    margin: 4px 0;
+    color: #5b6871;
+    font-size: 14px;
+}
+
+.price-sectors {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+    margin: 16px 0;
+}
+
+.sector-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border: 1px solid #eaeef2;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.sector-item:hover {
+    border-color: #ff5c5c;
+    background: #fff5f5;
+}
+
+.sector-item.selected {
+    border-color: #ff5c5c;
+    background: #fff0f0;
+    box-shadow: 0 2px 8px rgba(255, 92, 92, 0.1);
+}
+
+.sector-name {
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.sector-price {
+    font-weight: 700;
+    color: #ff5c5c;
+}
+
+/* ========== ШАГ 2: ВЫБОР МЕСТА ========== */
+.seat-map {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 16px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.seat-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.row-label {
+    width: 30px;
+    font-weight: 600;
+    color: #5b6871;
+}
+
+.row-seats {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.seat {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border: 2px solid #e0e7ed;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1a1a1a;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.seat:hover:not(.taken) {
+    border-color: #ff5c5c;
+    background: #fff5f5;
+    transform: scale(1.05);
+}
+
+.seat.selected {
+    background: #ff5c5c;
+    border-color: #ff5c5c;
+    color: white;
+}
+
+.seat.taken {
+    background: #eef2f5;
+    border-color: #d3d9de;
+    color: #99a2ad;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+.selected-seat-info {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px;
+    background: #fff5f5;
+    border-radius: 12px;
+    margin: 16px 0;
+    font-weight: 600;
+}
+
+/* ========== КНОПКИ ========== */
+.next-btn {
+    width: 100%;
+    background: #ff5c5c;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 16px;
+}
+
+.next-btn:hover:not(:disabled) {
+    background: #f0404c;
+    transform: translateY(-2px);
+}
+
+.next-btn:disabled {
+    background: #d3d9de;
+    cursor: not-allowed;
+}
+
+/* ========== ШАГ 3: ОФОРМЛЕНИЕ ЗАКАЗА ========== */
+.order-form {
+    margin-top: 20px;
+}
+
+.order-form h3 {
+    font-size: 16px;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #1a1a1a;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e0e7ed;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: all 0.2s;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #ff5c5c;
+    box-shadow: 0 0 0 3px rgba(255, 92, 92, 0.1);
+}
+
+.gift-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0;
+    cursor: pointer;
+}
+
+.gift-checkbox input {
+    width: 18px;
+    height: 18px;
+    accent-color: #ff5c5c;
+}
+
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-top: 1px solid #eaeef2;
+    border-bottom: 1px solid #eaeef2;
+    margin: 20px 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.order-total span:last-child {
+    color: #ff5c5c;
+    font-size: 24px;
+}
+
+.submit-order-btn {
+    width: 100%;
+    background: #ff5c5c;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.submit-order-btn:hover {
+    background: #f0404c;
+    transform: translateY(-2px);
+}
+
+.terms-text {
+    text-align: center;
+    color: #99a2ad;
+    font-size: 12px;
+    margin-top: 16px;
+}
+
+/* ========== СТИЛИ ДЛЯ БИЛЕТОВ ========== */
+.ticket-item {
+    border: 1px solid #eaeef2;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: #f8fafc;
+}
+
+.ticket-item h4 {
+    margin: 0 0 10px 0;
+    color: #1a1a1a;
+}
+
+.ticket-item p {
+    margin: 5px 0;
+    color: #5b6871;
+    font-size: 14px;
+}
+
+.delete-ticket {
+    background: #ff5c5c;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.delete-ticket:hover {
+    background: #f0404c;
+}
+
+/* ========== АНИМАЦИИ ========== */
+@keyframes slideIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal[style*="flex"] .modal-content {
+    animation: slideIn 0.3s ease;
+}
+
+
+
+/* БЛОК ВЫБОРА ОПЛАТЫ */
+.payment-selection {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 12px;
+}
+
+.payment-selection h3 {
+    margin: 0 0 15px 0;
+    font-size: 16px;
+    color: #1a1a1a;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 8px;
+    background: white;
+    border: 1px solid #e0e7ed;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.payment-option:hover {
+    border-color: #ff5c5c;
+    background: #fff5f5;
+}
+
+.payment-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 12px;
+    accent-color: #ff5c5c;
+}
+
+.payment-option-icon {
+    font-size: 24px;
+    margin-right: 12px;
+}
+
+.payment-option-title {
+    font-weight: 600;
+    color: #1a1a1a;
+    font-size: 15px;
+}
+
+.payment-option-desc {
+    font-size: 12px;
+    color: #758590;
+    margin-top: 2px;
+}
+
+.commission-badge {
+    background: #eaf6e9;
+    color: #00a86b;
+    padding: 4px 10px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: auto;
+}
+
+
+/* ВЫБОР БАНКА */
+.bank-selection {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 12px;
+}
+
+.bank-selection h3 {
+    margin: 0 0 15px 0;
+    font-size: 16px;
+    color: #1a1a1a;
+}
+
+.bank-option {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 8px;
+    background: white;
+    border: 1px solid #e0e7ed;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.bank-option:hover {
+    border-color: #ff5c5c;
+    background: #fff5f5;
+}
+
+.bank-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 12px;
+    accent-color: #ff5c5c;
+}
+
+.bank-icon {
+    font-size: 20px;
+    margin-right: 10px;
+}
+
+.bank-name {
+    font-weight: 500;
+    color: #1a1a1a;
+}
+
+/* ФОРМА КАРТЫ */
+.card-payment-form {
+    margin: 20px 0;
+    padding: 20px;
+    background: white;
+    border: 1px solid #eaeef2;
+    border-radius: 16px;
+}
+
+.payment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eaeef2;
+}
+
+.payment-header span:first-child {
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.payment-amount {
+    color: #5b6871;
+}
+
+.payment-amount strong {
+    color: #ff5c5c;
+    font-size: 18px;
+    margin-left: 5px;
+}
+
+.card-form .form-group {
+    margin-bottom: 15px;
+}
+
+.card-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #5b6871;
+}
+
+.card-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e0e7ed;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.card-form input:focus {
+    outline: none;
+    border-color: #ff5c5c;
+}
+
+.expiry-input {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.expiry-input input {
+    width: 60px;
+    text-align: center;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.form-group.half {
+    flex: 1;
+}
+
+/* КНОПКА ПРИВЯЗАТЬ */
+.bind-card-btn {
+    width: 100%;
+    background: #ff5c5c;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 10px;
+}
+
+.bind-card-btn:hover {
+    background: #f0404c;
+    transform: translateY(-2px);
+}
+
+.bind-card-btn:active {
+    transform: translateY(0);
+}

@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Театральные Билеты</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="payment.css">
+    <link rel="stylesheet" href="refund.css">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="header-top">
+            <div class="logo">
+                <h1>Билеты Онлайн</h1>
+            </div>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Поиск событий...">
+                <button class="search-btn">🔍</button>
+            </div>
+            <div class="user-menu">
+                 <button class="refund-menu-btn" id="refundBtn">↩️ Возврат</button>
+                <button class="auth-btn" id="loginBtn">Войти</button>
+                <button class="tickets-btn" id="myTicketsBtn">🎫 Мои билеты</button>
+            </div>
+        </div>
+
+        <nav class="categories">
+            <a href="#" class="cat-link active" data-type="all">Все</a>
+            <a href="#" class="cat-link" data-type="concert">Концерт</a>
+            <a href="#" class="cat-link" data-type="theater">Театр</a>
+            <a href="#" class="cat-link" data-type="sport">Спорт</a>
+            <a href="#" class="cat-link" data-type="show">Шоу</a>
+            <a href="#" class="cat-link" data-type="kids">Детям</a>
+        </nav>
+    </header>
+    <!-- Фильтр стоимости -->
+<div class="price-filter">
+    <div class="price-dropdown">
+        <button class="price-btn" onclick="togglePriceDropdown()">
+            Стоимость
+            <span class="arrow" id="priceArrow">▼</span>
+        </button>
+        
+        <div class="price-dropdown-content" id="priceDropdown">
+            <label class="checkbox-item">
+                <input type="checkbox" id="discountCheckbox"> Билеты со скидкой
+            </label>
+            
+            <div class="price-range">
+                <div class="price-inputs">
+                    <input type="number" id="minPrice" placeholder="500" min="0" value="500">
+                    <span>—</span>
+                    <input type="number" id="maxPrice" placeholder="5000" min="0" value="5000">
+                </div>
+                <button class="apply-btn" onclick="applyPriceFilter()">Применить</button>
+            </div>
+            
+            <div class="preset-prices">
+                <div class="price-item" onclick="setPriceRange(0, 500)">до 500</div>
+                <div class="price-item" onclick="setPriceRange(500, 1000)">500 - 1000</div>
+                <div class="price-item" onclick="setPriceRange(1000, 3000)">1000 - 3000</div>
+                <div class="price-item" onclick="setPriceRange(3000, 5000)">3000 - 5000</div>
+                <div class="price-item" onclick="setPriceRange(5000, 999999)">от 5000</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+    <main>
+        <h1 id="categoryTitle">Все события</h1>
+        <div class="event-grid" id="eventGrid">
+            
+            <!-- КОНЦЕРТЫ -->
+            <div class="event-card" data-category="concert">
+                <div class="image-placeholder">
+                    <img src="https://avatars.mds.yandex.net/i?id=0fce5259e4344728306db575fbffa1689941b39b-4008503-images-thumbs&n=13" alt="Дима Билан">
+                    <div class="price">от 2500 ₽</div>
+                </div>
+                <div class="event-info">
+                    <h3 class="event-title">Концерт Димы Билана</h3>
+                    <div class="venue"><span class="icon">🏛</span> ВТБ Арена</div>
+                    <div class="location"><span class="geo-icon">📍</span> Москва, МКАД, 66-й километр</div>
+                    <p class="event-date">15 февраля, 19:00</p>
+                    <button class="buy-btn">Купить билет</button>
+                </div>
+            </div>
+
+            <div class="event-card" data-category="concert">
+                <div class="image-placeholder">
+                    <img src="https://avatars.mds.yandex.net/i?id=ddf198582ecbde330d42420df669c423_l-4570314-images-thumbs&n=13" alt="Баста и Гуф">
+                    <div class="price">от 3000 ₽</div>
+                </div>
+                <div class="event-info">
+                    <h3 class="event-title">Концерт Баста и Гуф</h3>
+                    <div class="venue"><span class="icon">🏛</span> ЦСКА Арена</div>
+                    <div class="location"><span class="geo-icon">📍</span> Москва, Автозаводская ул., 23</div>
+                    <p class="event-date">20 октября, 20:00</p>
+                    <button class="buy-btn">Купить билет</button>
+                </div>
+            </div>
+
+            <div class="event-card" data-category="concert">
+                <div class="image-placeholder">
+                    <img src="https://avatars.mds.yandex.net/i?id=adf7f0175d6380697bdef6e8136f6c2f14d643c9-5582570-images-thumbs&n=13" alt="Тимати">
+                    <div class="price">от 4000 ₽</div>
+                </div>
+                <div class="event-info">
+                    <h3 class="event-title">Концерт Тимати</h3>
+                    <div class="venue"><span class="icon">🏛</span> ЦСКА Арена</div>
+                    <div class="location"><span class="geo-icon">📍</span> Москва, Автозаводская ул., 23</div>
+                    <p class="event-date">17 августа, 20:00</p>
+                    <button class="buy-btn">Купить билет</button>
+                </div>
+            </div>
+
+            <div class="event-card" data-category="concert">
+                <div class="image-placeholder">
+                    <img src="https://cdnn21.img.ria.ru/images/07e6/06/15/1797108511_0:139:1962:1243_1920x1080_80_0_0_791fdb93effe1d682028a611f00da6e1.jpg" alt="Егор Крид">
+                    <div class="price">от 2500 ₽</div>
+                </div>
+                <div class="event-info">
+                    <h3 class="event-title">Концерт Егор Крид</h3>
+                    <div class="venue"><span class="icon">🏛</span> ЦСКА Арена</div>
+                    <div class="location"><span class="geo-icon">📍</span> Москва, Автозаводская ул., 23</div>
+                    <p class="event-date">17 августа, 20:00</p>
+                    <button class="buy-btn">Купить билет</button>
+                </div>
+            </div>
+
+            <!-- ТЕАТР -->
+            <div class="event-card" data-category="theater">
+                <div class="image-placeholder">
+                    <img src="https://cdn.kassir.ru/msk/poster_1280_392/06/064aa0ecf79c9dc4c1e51e2ccd91d636.jpg" alt="Лебединое озеро">
+                    <div class="price">от 1500 ₽</div>
+                </div>
+                <div class="event-info">
+                    <h3 class="event-title">Лебединое озеро</h3>
+                    <div class="venue"><span class="icon">🎭</span> Большой театр</div>
+                    <div class="location"><span class="geo-icon">📍</span> Москва, Театральная пл., 1</div>
+                    <p class="event-date">10 марта, 19:30</p>
+                    <button class="buy-btn">Купить билет</button>
+                </div>
+            </div>
+
+            <div class="event-card" data-category="theater">
+                <div class="image-placeholder">
+                    <img src="https://msk.afishagoroda.ru/storage/media/Events/125824/images_gallery/704394/orig.jpg" alt="Ревизор">
+                    <div class="price">от 1200 ₽</div>
+                </div>
+                <div class="event-info">
+                    <h3 class="event-title">Ревизор</h3>
+                    <div class="venue"><span class="icon">🎭</span> МХТ им. Чехова</div>
+                    <div class="location"><span class="geo-icon">📍</span> Москва, Камергерский пер., 3</div>
+                    <p class="event-date">5 апреля, 18:00</p>
+                    <button class="buy-btn">Купить билет</button>
+                </div>
+            </div>
+
+            <div class="event-card" data-category="theater">
+                <div class="image-placeholder">
+                    <img src="https://avatars.mds.yandex.net/i?id=9720162f47b3f706dde9a20e3d9e8605_l-5221314-images-thumbs&n=13" alt="Сумерки">
+                    <div class="price">от 1200 ₽</div>
+                </div>
+                <div class="event-info">
+                    <h3 class="event-title">Сумерки</h3>
+                    <div class="venue"><span class="icon">🎭</span> Большой театр </div>
+                    <div class="location"><span class="geo-icon">📍</span> Москва, Камергерский пер., 3</div>
+                    <p class="event-date">9 июля, 16:30</p>
+                    <button class="buy-btn">Купить билет</button>
+                </div>
+            </div>
+             
+            <div class="event-card" data-category="theater">
+                <div class="image-placeholder">
+                    <img src="https://karenina-musical.ru/uploads/news/a929839a08.jpg" alt="Анна Каренина">
+                    <div class="price">от 1200 ₽</div>
+                </div>
+                <div class="event-info">
+                    <h3 class="event-title">Анна Каренина</h3>
+                    <div class="venue"><span class="icon">🎭</span> МХТ им. Чехова </div>
+                    <div class="location"><span class="geo-icon">📍</span> Москва, Камергерский пер., 3</div>
+                    <p class="event-date">12 марта, 12:00</p>
+                    <button class="buy-btn">Купить билет</button>
+                </div>
+            </div>
+
+            <!-- СПОРТ -->
+            <div class="event-card" data-category="sport">
+                <div class="image-placeholder">
+                    <img src="https://ss.sport-express.ru/userfiles/materials/168/1682450/large.jpg" alt="Хоккей">
+                    <div class="price">от 2000 ₽</div>
+                </div>
+                <div class="event-info">
+                    <h3 class="event-title">Хоккей: Россия - Канада</h3>
+                    <div class="venue"><span class="icon">🏒</span> ЦСКА Арена</div>
+                    <div class="location"><span class="geo-icon">📍</span> Москва, Автозаводская ул., 23</div>
+                    <p class="event-date">15 марта, 20:00</p>
+                    <button class="buy-btn">Купить билет</button>
+                </div>
+            </div>
+
+            <div class="event-card" data-category="sport">
+                <div class="image-placeholder">
+                    <img src="https://s-cdn.sportbox.ru/images/styles/1920_1080/fp_fotos/6d/04/8d74489b5fa15857eaa57fd9a0aeb83765e37017b89b7951394315.jpg" alt="Футбол">
+                    <div class="price">от 2500 ₽</div>
+                </div>
+                <div class="event-info">
+                    <h3 class="event-title">Футбол: Спартак - Зенит</h3>
+                    <div class="venue"><span class="icon">⚽</span> Открытие Арена</div>
+                    <div class="location"><span class="geo-icon">📍</span> Москва, Волоколамское ш., 69</div>
+                    <p class="event-date">22 марта, 19:00</p>
+                    <button class="buy-btn">Купить билет</button>
+                </div>
+            </div>
+
+            <div class="event-card" data-category="sport">
+                <div class="image-placeholder">
+                    <img src="https://img-sport.business-gazeta.ru/images/10/df5c-450199918cca412b7e9ddec81195efce.jpg" alt="Футбол">
+                    <div class="price">от 1800 ₽</div>
+                </div>
+                <div class="event-info">
+                    <h3 class="event-title">Валлейбол: Россия - Сербия</h3>
+                    <div class="venue"><span class="icon">⚽</span> Открытие Арена</div>
+                    <div class="location"><span class="geo-icon">📍</span> Москва, Волоколамское ш., 69</div>
+                    <p class="event-date">9 августа, 21:00</p>
+                    <button class="buy-btn">Купить билет</button>
+                </div>
+            </div>
+
+             <div class="event-card" data-category="sport">
+                <div class="image-placeholder">
+                    <img src="https://cdn.nur.kz/images/1200x675/db573d6d3bebb373.jpeg?version=1" alt="Хоккей">
+                    <div class="price">от 1500 ₽</div>
+                </div>
+                <div class="event-info">
+                    <h3 class="event-title">Хоккей: Россия - Казахстан</h3>
+                    <div class="venue"><span class="icon">⚽</span> Открытие Арена</div>
+                    <div class="location"><span class="geo-icon">📍</span> Москва, Волоколамское ш., 69</div>
+                    <p class="event-date">30 сентября августа, 21:00</p>
+                    <button class="buy-btn">Купить билет</button>
+                </div>
+            </div>
+
+            <!-- ШОУ -->
+            <div class="event-card" data-category="show">
+                <div class="image-placeholder">
+                    <img src="https://media-1.gorbilet.com/ab/d7/03/IMG_6157_D7Ulw0d.jpg" alt="Цирк">
+                    <div class="price">от 800 ₽</div>
+                </div>
+                <div class="event-info">
+                    <h3 class="event-title">Цирковое шоу "Волшебный мир"</h3>
+                    <div class="venue"><span class="icon">🎪</span> Большой Московский цирк</div>
+                    <div class="location"><span class="geo-icon">📍</span> Москва, пр-т Вернадского, 7</div>
+                    <p class="event-date">Каждый день, 15:00</p>
+                    <button class="buy-btn">Купить билет</button>
+                </div>
+            </div>
+
+            <div class="event-card" data-category="show">
+                <div class="image-placeholder">
+                    <img src="https://avatars.mds.yandex.net/i?id=8d0869be435dcb001b6fe5c013f1412d_l-5865029-images-thumbs&n=13" alt="Стендап">
+                    <div class="price">от 1000 ₽</div>
+                </div>
+                <div class="event-info">
+                    <h3 class="event-title">Стендап шоу Comedy Club</h3>
+                    <div class="venue"><span class="icon">🎤</span> Театр Одеон</div>
+                    <div class="location"><span class="geo-icon">📍</span> 3-я ул. Ямского Поля, 15</div>
+                    <p class="event-date">28 марта, 20:00</p>
+                    <button class="buy-btn">Купить билет</button>
+                </div>
+            </div>
+
+             <div class="event-card" data-category="show">
+                <div class="image-placeholder">
+                    <img src="https://pic.rutubelist.ru/video/2024-12-30/55/f6/55f6a520e82021a7e4732f2aa7223751.jpg" alt="Стендап">
+                    <div class="price">от 2500 ₽</div>
+                </div>
+                <div class="event-info">
+                    <h3 class="event-title">Стендап ЧБД</h3>
+                    <div class="venue"><span class="icon">🎤</span> Театр Одеон</div>
+                    <div class="location"><span class="geo-icon">📍</span>  ул. Петровка, д. 21, стр. 1</div>
+                    <p class="event-date">6 июня, 20:00</p>
+                    <button class="buy-btn">Купить билет</button>
+                </div>
+            </div>
+            
+            <div class="event-card" data-category="show">
+                <div class="image-placeholder">
+                    <img src="https://ponominalu.ru/media/i/536x360/bf-9c-bf9c4201adcdb19bab563353ab3cc758.jpg" alt="Стендап">
+                    <div class="price">от 1590 ₽</div>
+                </div>
+                <div class="event-info">
+                    <h3 class="event-title">Стендап Jazz</h3>
+                    <div class="venue"><span class="icon">🎤</span> Spaten Haus Grand</div>
+                    <div class="location"><span class="geo-icon">📍</span>  ул. Кузнецкий Мост, 21/5</div>
+                    <p class="event-date">12 февраля, 21:00</p>
+                    <button class="buy-btn">Купить билет</button>
+                </div>
+            </div>
+
+            <!-- ДЕТЯМ -->
+            <div class="event-card" data-category="kids">
+                <div class="image-placeholder">
+                    <img src="https://i.okcdn.ru/videoPreview?id=7007459281480&type=37&idx=0&tkn=wp1oj63l5vvO_MqYMfvgtcZpI10&fn=external_8" alt="Мультконцерт">
+                    <div class="price">от 555 ₽</div>
+                </div>
+                <div class="event-info">
+                    <h3 class="event-title">Мультконцерт для детей</h3>
+                    <div class="venue"><span class="icon">🎵</span> Детский музыкальный театр</div>
+                    <div class="location"><span class="geo-icon">📍</span> Москва, ул. Пушкина, 27</div>
+                    <p class="event-date">1 апреля, 12:00</p>
+                    <button class="buy-btn">Купить билет</button>
+                </div>
+            </div>
+
+            <div class="event-card" data-category="kids">
+                <div class="image-placeholder">
+                    <img src="https://www.kino-teatr.ru/video/57280/start.jpg" alt="Мультфильм">
+                    <div class="price">от 890 ₽</div>
+                </div>
+                <div class="event-info">
+                    <h3 class="event-title">Рыбка-унывака </h3>
+                    <div class="venue"><span class="icon">🎵</span> Синема Стар Avenue Sever</div>
+                    <div class="location"><span class="geo-icon">📍</span> Москва, Коровинское шоссе,2</div>
+                    <p class="event-date">10 ноября, 10:10</p>
+                    <button class="buy-btn">Купить билет</button>
+                </div>
+            </div>
+
+            
+            <div class="event-card" data-category="kids">
+                <div class="image-placeholder">
+                    <img src="https://cdn.nur.kz/images/1120/996f2269effe796d.jpeg" alt="Мультфильм">
+                    <div class="price">от 890 ₽</div>
+                </div>
+                <div class="event-info">
+                    <h3 class="event-title">Конек-Горбунок</h3>
+                    <div class="venue"><span class="icon">🎵</span> Театр кукол им. Образцова</div>
+                    <div class="location"><span class="geo-icon">📍</span> Москва, Коровинское шоссе,2</div>
+                    <p class="event-date">8 октября, 12:14</p>
+                    <button class="buy-btn">Купить билет</button>
+                </div>
+            </div>
+
+            <div class="event-card" data-category="kids">
+                <div class="image-placeholder">
+                    <img src="https://live.mts.ru/image/full/fc18ff19-6805-8938-2a89-32155256f50f.jpg" alt="Кукольный театр">
+                    <div class="price">от 600 ₽</div>
+                </div>
+                <div class="event-info">
+                    <h3 class="event-title">Кукольный театр "Теремок"</h3>
+                    <div class="venue"><span class="icon">🎭</span> Театр кукол им. Образцова</div>
+                    <div class="location"><span class="geo-icon">📍</span> Москва, ул. Садовая-Самотечная, 3</div>
+                    <p class="event-date">Каждую субботу, 11:00</p>
+                    <button class="buy-btn">Купить билет</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО ВЫБОРА ЦЕНЫ (ШАГ 1) -->
+<div class="modal" id="priceSelectionModal">
+    <div class="modal-content price-modal">
+        <span class="close" onclick="closePriceModal()">&times;</span>
+        <h2>Выберите сектор</h2>
+        <div id="eventInfo" class="event-info-compact"></div>
+        
+        <div class="price-sectors" id="priceSectors">
+            <!-- Секторы будут подставлены через JS -->
+        </div>
+        
+        <button class="next-btn" id="toSeatSelectionBtn" onclick="goToSeatSelection()" disabled>Выбрать место →</button>
+    </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ВЫБОРА МЕСТА (ШАГ 2) -->
+<div class="modal" id="seatSelectionModal">
+    <div class="modal-content seat-modal">
+        <span class="close" onclick="closeSeatModal()">&times;</span>
+        <h2>Выберите место</h2>
+        <div id="seatEventInfo" class="event-info-compact"></div>
+        
+        <div class="seat-map" id="seatMap">
+            <!-- Схема мест будет подставлена через JS -->
+        </div>
+        
+        <div class="selected-seat-info" id="selectedSeatInfo">
+            <span>Выбрано: <span id="selectedSeatDisplay">—</span></span>
+            <span>Цена: <span id="selectedSeatPrice">0 ₽</span></span>
+        </div>
+        
+        <button class="next-btn" id="toOrderBtn" onclick="goToOrder()" disabled>Далее →</button>
+    </div>
+</div>
+ 
+  <!-- МОДАЛЬНОЕ ОКНО ОФОРМЛЕНИЯ ЗАКАЗА (ШАГ 3) -->
+<div class="modal" id="orderModal">
+    <div class="modal-content order-modal">
+        <span class="close" id="closeOrderBtn">&times;</span>
+        <h2>Оформление заказа</h2>
+        
+        <div id="orderEventInfo" class="event-info-compact"></div>
+        
+        <!-- БЛОК ВЫБОРА БАНКА -->
+        <div class="bank-selection">
+            <h3>Выберите банк</h3>
+            
+            <label class="bank-option">
+                <input type="radio" name="bank" value="sber" checked>
+                <span class="bank-icon">💚</span>
+                <span class="bank-name">Сбербанк</span>
+            </label>
+            
+            <label class="bank-option">
+                <input type="radio" name="bank" value="tbank">
+                <span class="bank-icon">💛</span>
+                <span class="bank-name">Т-Банк</span>
+            </label>
+        </div>
+        
+        <!-- ФОРМА ПРИВЯЗКИ КАРТЫ -->
+        <div class="card-payment-form">
+            <div class="payment-header">
+                <span>Привязка карты</span>
+                <span class="payment-amount">К оплате <strong id="orderTotalPrice2">0 ₽</strong></span>
+            </div>
+            
+            <div class="card-form">
+                <div class="form-group">
+                    <label>Номер карты</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCardNumber(this)">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Срок действия</label>
+                        <div class="expiry-input">
+                            <input type="text" id="cardMonth" placeholder="MM" maxlength="2"> /
+                            <input type="text" id="cardYear" placeholder="ГГ" maxlength="2">
+                        </div>
+                    </div>
+                    <div class="form-group half">
+                        <label>CVV</label>
+                        <input type="text" id="cardCvv" placeholder="3 цифры на обороте карты" maxlength="3">
+                    </div>
+                </div>
+                
+                <!-- ТОЛЬКО КНОПКА ПРИВЯЗАТЬ -->
+                <button class="bind-card-btn" id="bindCardBtn">Привязать</button>
+            </div>
+        </div>
+        
+        <div class="order-form">
+            <h3>Проверьте данные для получения билета</h3>
+            
+            <div class="form-group">
+                <label>Имя и фамилия</label>
+                <input type="text" id="customerName" placeholder="Иван Иванов" value="Алимахмад Фарходов">
+            </div>
+            
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="customerEmail" placeholder="email@example.com" value="alimahmadfarhodov@yandex.ru">
+            </div>
+            
+            <div class="form-group">
+                <label>Телефон</label>
+                <input type="tel" id="customerPhone" placeholder="+7 999 123-45-67" value="+7 999 831-06-14">
+            </div>
+            
+            <label class="gift-checkbox">
+                <input type="checkbox" id="giftTicket"> Купить билеты в подарок
+            </label>
+            
+            <div class="order-total">
+                <span>Итого:</span>
+                <span id="orderTotalPrice">0 ₽</span>
+            </div>
+            
+            <button class="submit-order-btn" id="submitOrderBtn">Оплатить</button>
+            
+            <p class="terms-text">
+                Нажимая «Оплатить», вы соглашаетесь с условиями приобретения
+            </p>
+        </div>
+    </div>
+</div>
+     <!-- МОДАЛЬНОЕ ОКНО ВОЗВРАТА БИЛЕТА -->
+<div class="modal" id="refundModal">
+    <div class="modal-content refund-modal-content">
+        <span class="close" id="closeRefundModal">&times;</span>
+        <h2>Возврат билета</h2>
+        
+        <div class="refund-steps">
+            <div class="step active" id="step1">1. Поиск билета</div>
+            <div class="step" id="step2">2. Подтверждение</div>
+            <div class="step" id="step3">3. Результат</div>
+        </div>
+        
+        <!-- ШАГ 1: ПОИСК БИЛЕТА -->
+        <div id="refundStep1" class="refund-step">
+            <div class="refund-form">
+                <div class="form-group">
+                    <label>Номер билета</label>
+                    <input type="text" id="ticketNumber" placeholder="Например: TKT-12345" class="refund-input">
+                    <small>Номер билета указан в письме и в разделе "Мои билеты"</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>ФИО покупателя</label>
+                    <input type="text" id="ticketFullName" placeholder="Как при покупке" class="refund-input">
+                </div>
+                
+                <button class="refund-search-btn" id="searchTicketBtn">
+                    <span>🔍</span> Найти билет
+                </button>
+            </div>
+        </div>
+        
+        <!-- ШАГ 2: ПОДТВЕРЖДЕНИЕ ВОЗВРАТА -->
+        <div id="refundStep2" class="refund-step" style="display: none;">
+            <div class="ticket-found" id="foundTicketInfo">
+                <!-- Информация о найденном билете -->
+            </div>
+            
+            <div class="refund-calc">
+                <h4>Расчет возврата</h4>
+                <div class="calc-row">
+                    <span>Стоимость билета:</span>
+                    <span id="ticketPrice">0 ₽</span>
+                </div>
+                <div class="calc-row">
+                    <span>До начала события:</span>
+                    <span id="daysUntilEvent">0 дней</span>
+                </div>
+                <div class="calc-row">
+                    <span>Процент возврата:</span>
+                    <span id="refundPercent">0%</span>
+                </div>
+                <div class="calc-row total">
+                    <span>К возврату:</span>
+                    <span id="refundAmount">0 ₽</span>
+                </div>
+            </div>
+            
+            <div class="refund-warning">
+                ⚠️ Возврат осуществляется на ту же карту, с которой была оплата
+            </div>
+            
+            <div class="refund-actions">
+                <button class="refund-cancel-btn" onclick="closeRefundModal()">Отмена</button>
+                <button class="refund-confirm-btn" id="confirmRefundBtn">Подтвердить возврат</button>
+            </div>
+        </div>
+        
+        <!-- ШАГ 3: РЕЗУЛЬТАТ -->
+        <div id="refundStep3" class="refund-step" style="display: none;">
+            <div class="refund-result success" id="refundSuccess">
+                <div class="result-icon">✅</div>
+                <h3>Возврат оформлен!</h3>
+                <p>Сумма <span id="refundedAmount">0 ₽</span> будет возвращена на вашу карту в течение 3-5 рабочих дней</p>
+                <p class="refund-id">Номер заявки: <span id="refundRequestId">RF-2024-001</span></p>
+            </div>
+            
+            <div class="refund-result error" id="refundError" style="display: none;">
+                <div class="result-icon">❌</div>
+                <h3>Билет не найден</h3>
+                <p>Проверьте номер билета и ФИО</p>
+            </div>
+            
+            <button class="refund-done-btn" id="refundDoneBtn">Готово</button>
+        </div>
+    </div>
+</div>
+    
+
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Вход в профиль</h2>
+            <form id="loginForm" onsubmit="event.preventDefault(); loginUser(document.getElementById('loginEmail').value, document.getElementById('loginPassword').value)">
+    <input type="email" id="loginEmail" placeholder="Email" required>
+    <input type="password" id="loginPassword" placeholder="Пароль" required>
+    <button type="submit" class="submit-btn">Войти</button>
+</form>
+            <p class="register-link">Нет аккаунта? <a href="#" id="registerLink">Зарегистрироваться</a></p>
+        </div>
+    </div>
+
+     <div class="modal" id="ticketsModal">
+        <div class="modal-content">
+            <span class="close" id="closeTickets">&times;</span>
+            <h2>🎫 Мои билеты</h2>
+            <div id="ticketsList">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="ticket.js"></script>
+    <script src="price-slider.js"></script>
+    
+    
+    
+</body>
+</html>

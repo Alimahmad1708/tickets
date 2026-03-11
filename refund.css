@@ -1,0 +1,174 @@
+/* ========== ВОЗВРАТ БИЛЕТОВ ========== */
+.refund-modal-content {
+    max-width: 500px !important;
+}
+
+.refund-steps {
+    display: flex;
+    justify-content: space-between;
+    margin: 25px 0 30px;
+    position: relative;
+}
+
+.refund-steps::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #e0e7ed;
+    z-index: 1;
+}
+
+.step {
+    position: relative;
+    z-index: 2;
+    background: white;
+    padding: 0 10px;
+    font-size: 14px;
+    color: #99a2ad;
+    text-align: center;
+}
+
+.step.active {
+    color: #ff5c5c;
+    font-weight: 600;
+}
+
+.step.active::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    background: #ff5c5c;
+    border-radius: 50%;
+}
+
+.refund-step {
+    margin-top: 25px;
+}
+
+.refund-form .form-group {
+    margin-bottom: 20px;
+}
+
+.refund-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #1a1a1a;
+}
+
+.refund-input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e0e7ed;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: all 0.2s;
+}
+
+.refund-input:focus {
+    outline: none;
+    border-color: #ff5c5c;
+    box-shadow: 0 0 0 3px rgba(255, 92, 92, 0.1);
+}
+
+.refund-form small {
+    display: block;
+    margin-top: 5px;
+    color: #99a2ad;
+    font-size: 12px;
+}
+
+.refund-search-btn {
+    width: 100%;
+    background: #ff5c5c;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.refund-search-btn:hover {
+    background: #f0404c;
+    transform: translateY(-2px);
+}
+
+/* Найденный билет */
+.ticket-found {
+    background: #f8fafc;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 2px solid #e0e7ed;
+}
+
+.ticket-found h4 {
+    margin: 0 0 15px 0;
+    color: #1a1a1a;
+    font-size: 18px;
+}
+
+.ticket-info-row {
+    display: flex;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.ticket-info-row .label {
+    width: 100px;
+    color: #758590;
+}
+
+.ticket-info-row .value {
+    flex: 1;
+    color: #1a1a1a;
+    font-weight: 500;
+}
+
+/* Расчет возврата */
+.refund-calc {
+    background: #fff5f5;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.refund-calc h4 {
+    margin: 0 0 15px 0;
+    color: #1a1a1a;
+}
+
+.calc-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    color: #5b6871;
+}
+
+.calc-row.total {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed #ff5c5c;
+    color: #ff5c5c;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.refund-warning {
+    background: #fff3e0;
+    color: #f57c00;
+}
